@@ -1,16 +1,9 @@
-# CMP6202 Practice Repository
+# CMP6202 Coursework — Used-Car Resale Price Analysis
 
-## Project aim
-This repository contains my CMP6202 AI and Machine Learning practice work.
+## Dataset
+Source: https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho (`Car details v3.csv`)
 
-## Week 1
-- Loaded the Iris dataset
-- Identified features and target
-- Trained a first Decision Tree classifier
-- Evaluated the model using accuracy and a confusion matrix
-
-## Tools
-- Python
-- Pandas
-- scikit-learn
-- Matplotlib
+## How to Run
+1. Open the `.ipynb` file in Google Colab (or Jupyter).
+2. Install required libraries (`pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `kagglehub`) if running locally.
+3. Run all cells from top to bottom.
