@@ -401,7 +401,7 @@
       "source": [
         "## 3. Understand the dataset\n",
         "\n",
-        "Each row represents one used car listing. Inspect the number of rows and columns, the column names and their data types.\n",
+        "Each row represents one used car listing. Inspect the number of rows and Each row represents one used car listing. The dataset was inspected to understand its structure, including the number of rows and columns, column names, data types and missing values. The Descriptive statistics were used to examine numerical features, while the dataset attributes and first 10 rows were reviewed to understand what each column represents and see examples of the data.\n",
         "\n"
       ]
     },
@@ -1073,7 +1073,7 @@
       "source": [
         "## 4. Initial data quality checks\n",
         "\n",
-        "Before cleaning, check missing values, duplicate rows, unusual categories and the target variable.\n",
+        "Before cleaning, a check for missing values, duplicate rows, unusual categories and the target variable.\n",
         "\n"
       ]
     },
@@ -1163,11 +1163,7 @@
       "source": [
         "## 5. Data cleaning and preparation\n",
         "\n",
-        "Some columns contain numbers stored as text with units, such as `mileage`, `engine` and `max_power`. Extract the numeric part so that these columns can be used by regression models.\n",
-        "\n",
-        "The `torque` column is excluded because its values use different text formats. The `name` column is also excluded from the first model to keep the number of categorical values manageable. These are deliberate choices and can be discussed as limitations.\n",
-        "\n",
-        "Remove exact duplicate rows and rows with missing or invalid target values. Missing feature values will be dealt with after the train/test split."
+        "The data is cleaned and prepared for the regression models. Numerical values are extracted from columns such as mileage and max_power, which contain text and units alongside numbers. The torque column is excluded due to inconsistent formats, while name is excluded because its many different car models would create too many additional features. Duplicate rows and records with missing or invalid selling prices are also removed. Missing values in the remaining features are handled after the training and testing split."
       ]
     },
     {
@@ -1336,16 +1332,7 @@
       "source": [
         "### 6.1 Distribution of selling price\n",
         "\n",
-        "Selling prices can be right-skewed, with a small number of expensive vehicles.\n",
-        "For clearer EDA plots, the charts below use a plotting-only copy that excludes\n",
-        "the highest 1% of selling prices. The full cleaned dataset remains unchanged\n",
-        "and is still used for model training and evaluation.\n",
-        "\n",
-        "price_99th_percentile = df_clean[\"selling_price\"].quantile(0.99)\n",
-        "eda_df = df_clean[df_clean[\"selling_price\"] <= price_99th_percentile].copy()\n",
-        "\n",
-        "print(\"99th percentile selling-price cut-off:\", round(price_99th_percentile, 2))\n",
-        "print(\"Rows shown in EDA plots:\", len(eda_df), \"of\", len(df_clean))\n"
+        "Selling prices can be right-skewed, with a small number of unusually high or low values. To make the EDA plots clearer, a separate copy of the cleaned dataset is used, excluding the lowest and highest 1% of selling prices and kilometres driven. The original cleaned dataset remains unchanged and is still used for model training and evaluation.\n"
       ]
     },
     {
@@ -1481,7 +1468,7 @@
       "source": [
         "### 6.3 Maximum power and selling price\n",
         "\n",
-        "This scatter plot explores the relationship between a vehicle's maximum engine power and its selling price. The correlation heatmap indicates a stronger positive relationship for maximum power (0.69) than for kilometres driven (-0.16) in this dataset. Correlation does not establish causation."
+        "This scatter plot shows a positive relationship between maximum power and selling price, with more powerful vehicles generally having higher prices. However, prices still vary considerably between vehicles with similar power, suggesting other factors also influence selling price."
       ]
     },
     {
@@ -1528,7 +1515,7 @@
         "\n",
         "The boxplot compares the distribution of selling prices across fuel categories. The number of listings in each category should also be considered.\n",
         "\n",
-        "For readability, this plot excludes the lowest and highest 1% of selling prices and kilometres driven for visualisation only; these observations remain in the cleaned dataset and the regression models."
+        "For readability, this plot excludes the lowest and highest 1% of selling prices and kilometres driven for visualisation only. These observations remain in the cleaned dataset and the regression models."
       ]
     },
     {
@@ -1577,7 +1564,7 @@
         "\n",
         "This comparison explores whether manual and automatic vehicles have different selling-price distributions.\n",
         "\n",
-        "For readability, this plot excludes the lowest and highest 1% of selling prices and kilometres driven for visualisation only; these observations remain in the cleaned dataset and the regression models."
+        "For readability, this plot excludes the lowest and highest 1% of selling prices and kilometres driven for visualisation only. these observations remain in the cleaned dataset and the regression models."
       ]
     },
     {
@@ -1623,7 +1610,7 @@
       "source": [
         "### 6.6 Correlation analysis\n",
         "\n",
-        "Pearson correlation measures the strength and direction of straight-line relationships between numerical variables. A correlation does not prove causation."
+        "The correlation heatmap shows the strength and direction of relationships between numerical variables. Pearson correlation ranges from -1 to +1, helping identify which vehicle characteristics are most closely related to selling price. This provides a better understanding of the data before model development, although correlation does not prove causation."
       ]
     },
     {
@@ -1964,9 +1951,9 @@
       "source": [
         "## 7. Identify the features and target\n",
         "\n",
-        "The target (`y`) is `selling_price`, because this is the value the model will predict.\n",
+        "The target (y) is selling_price, because this is the value the model will predict.\n",
         "\n",
-        "The input features (`X`) are the other selected columns. The target must not be included in `X`."
+        "The input features (X) are the other selected columns. The target must not be included in X."
       ]
     },
     {
@@ -2130,7 +2117,7 @@
       "source": [
         "## 10. Create a baseline model\n",
         "\n",
-        "A baseline model gives us a simple result to compare against. `DummyRegressor` predicts the mean selling price from the training data, without learning relationships between the features and the target.\n",
+        "A baseline model gives us a simple result to compare against. Dummy Regressor predicts the mean selling price from the training data, without learning relationships between the features and the target.\n",
         "\n",
         "A useful machine learning model should improve on this baseline."
       ]
@@ -2516,8 +2503,8 @@
         "\n",
         "We adjust:\n",
         "\n",
-        "- `n_estimators`: number of trees in the forest.\n",
-        "- `max_depth`: maximum depth of each tree.\n",
+        "- n_estimators: number of trees in the forest.\n",
+        "- max_depth: maximum depth of each tree.\n",
         "\n",
         "The search is deliberately kept small so it is practical to run in Google Colab."
       ]
@@ -2676,12 +2663,7 @@
       "source": [
         "## 16. Actual prices vs predicted prices\n",
         "\n",
-        "1.   List item\n",
-        "2.   List item\n",
-        "\n",
-        "\n",
-        "\n",
-        "If the points are close to the diagonal line, the predictions are close to the actual selling prices. Points far away from the line represent larger errors."
+        "This plot compares the actual selling prices with the prices predicted by the model. Points closer to the diagonal line indicate that the predictions are closer to the actual prices, while points further away represent larger differences and less accurate predictions."
       ]
     },
     {
@@ -2731,9 +2713,9 @@
       "source": [
         "## 17. Inspect prediction errors\n",
         "\n",
-        "A residual is the actual value minus the predicted value. A residual close to zero means the prediction was close to the actual price.\n",
+        "A residual is the difference between the actual price and the price predicted by the model (actual price minus predicted price). It helps check how well the model's predictions have performed by comparing the predicted prices with the actual prices. A residual close to zero means the predicted price was close to the actual price, indicating a more accurate prediction.\n",
         "\n",
-        "The residual plot can help identify patterns, such as the model regularly underestimating or overestimating certain price ranges."
+        "The residual plot can also help identify patterns in the model's errors, such as whether it regularly overestimates or underestimates prices within certain price ranges."
       ]
     },
     {
@@ -2780,10 +2762,9 @@
       },
       "source": [
         "## 18. Feature importance\n",
+        "Random Forest feature importance ranks the input features based on how much they contributed to the model's predictions of used car selling prices. Features with higher importance had more influence on the predictions.\n",
         "\n",
-        "Random Forest feature importance provides an indication of which processed input features contributed most to the model's decisions.\n",
-        "\n",
-        "Because categorical variables are expanded by One-Hot Encoding, the chart may show separate entries for individual categories."
+        "Categorical variables may appear as separate entries because One-Hot Encoding converts each category into its own column."
       ]
     },
     {
@@ -3052,7 +3033,7 @@
       "source": [
         "## 19. Save the cleaned dataset\n",
         "\n",
-        "Save a copy of the cleaned dataset to Google Drive so that the data preparation work can be reproduced and the file can be included in the coursework repository if permitted by the dataset licence."
+        "This saves a copy of the cleaned dataset to your Google Drive so it can be reused if needed and included in the coursework repository."
       ]
     },
     {
